@@ -1,0 +1,807 @@
+/**
+ * =========================================================
+ * 打工魂：阴间电梯 - 人才获取（抽卡）系统样式
+ * =========================================================
+ * 赛博职场 + 复古 Windows 风格
+ */
+
+/* =========================================================
+   主面板
+   ========================================================= */
+.gacha-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 400;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gacha-bg {
+    width: 95%;
+    max-width: 700px;
+    height: 90%;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+    border: 3px solid #00ff00;
+    border-radius: 12px;
+    box-shadow: 
+        0 0 40px rgba(0, 255, 0, 0.2),
+        inset 0 0 60px rgba(0, 255, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* =========================================================
+   顶部栏
+   ========================================================= */
+.gacha-header {
+    background: linear-gradient(180deg, #0a2a0a, #051505);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #00aa00;
+}
+
+.gacha-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #00ff00;
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 15px #00ff00;
+}
+
+.gacha-close {
+    width: 40px;
+    height: 40px;
+    background: #330000;
+    border: 2px solid #ff4444;
+    border-radius: 50%;
+    color: #ff4444;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.gacha-close:hover {
+    background: #550000;
+    transform: scale(1.1);
+}
+
+/* =========================================================
+   资源栏
+   ========================================================= */
+.gacha-resources {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 12px 20px;
+    background: rgba(0, 50, 0, 0.5);
+    border-bottom: 1px solid #00aa00;
+}
+
+.res-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Courier New', monospace;
+}
+
+.res-icon {
+    font-size: 20px;
+}
+
+.res-value {
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffd700;
+    min-width: 50px;
+}
+
+.res-name {
+    font-size: 12px;
+    color: #888;
+}
+
+/* =========================================================
+   双卡池区域
+   ========================================================= */
+.gacha-pools {
+    flex: 1;
+    display: flex;
+    gap: 15px;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.pool-card {
+    flex: 1;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s;
+}
+
+.pool-card:hover {
+    transform: scale(1.02);
+}
+
+/* 校招现场 - 蓝白色调 */
+.pool-campus {
+    background: linear-gradient(135deg, #1a3a5c 0%, #0d2137 50%, #061829 100%);
+    border: 3px solid #4a90d9;
+    box-shadow: 
+        0 0 20px rgba(74, 144, 217, 0.3),
+        inset 0 0 30px rgba(74, 144, 217, 0.1);
+}
+
+/* 高端猎头 - 黑金色调 */
+.pool-executive {
+    background: linear-gradient(135deg, #2a2a1a 0%, #1a1a0a 50%, #0f0f05 100%);
+    border: 3px solid #ffd700;
+    box-shadow: 
+        0 0 20px rgba(255, 215, 0, 0.3),
+        inset 0 0 30px rgba(255, 215, 0, 0.1);
+}
+
+/* 卡池头部 */
+.pool-banner {
+    text-align: center;
+    padding: 10px 0 15px;
+    border-bottom: 2px dashed rgba(255,255,255,0.2);
+    margin-bottom: 15px;
+}
+
+.pool-icon {
+    font-size: 48px;
+    margin-bottom: 8px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.pool-name {
+    font-size: 20px;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+}
+
+.pool-campus .pool-name { color: #4a90d9; }
+.pool-executive .pool-name { color: #ffd700; }
+
+.pool-subtitle {
+    font-size: 11px;
+    color: #888;
+    margin-top: 3px;
+}
+
+/* 预览卡牌 */
+.pool-preview {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.preview-card {
+    width: 40px;
+    height: 50px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+}
+
+.n-card {
+    background: linear-gradient(135deg, #666, #444);
+    border: 2px solid #888;
+    color: #ccc;
+}
+
+.r-card {
+    background: linear-gradient(135deg, #2a5a2a, #1a3a1a);
+    border: 2px solid #00aa00;
+    color: #00ff00;
+}
+
+.sr-card {
+    background: linear-gradient(135deg, #3a2a5a, #2a1a4a);
+    border: 2px solid #aa00ff;
+    color: #cc66ff;
+}
+
+.ssr-card {
+    background: linear-gradient(135deg, #5a4a1a, #3a2a0a);
+    border: 2px solid #ffd700;
+    color: #ffd700;
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+    50% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.8); }
+}
+
+/* 描述文字 */
+.pool-desc {
+    font-size: 13px;
+    color: #aaa;
+    text-align: center;
+    font-style: italic;
+    margin-bottom: 8px;
+    padding: 0 5px;
+}
+
+.pool-rates {
+    font-size: 11px;
+    color: #666;
+    text-align: center;
+    margin-bottom: 15px;
+    font-family: 'Courier New', monospace;
+}
+
+/* 抽卡按钮 */
+.pool-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.pull-btn {
+    padding: 12px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+.pool-campus .pull-btn {
+    background: linear-gradient(135deg, #2a5a8a, #1a3a5a);
+    border: 2px solid #4a90d9;
+    color: #fff;
+}
+
+.pool-campus .pull-btn:hover {
+    background: linear-gradient(135deg, #3a6a9a, #2a4a6a);
+    box-shadow: 0 0 15px rgba(74, 144, 217, 0.5);
+}
+
+.pool-executive .pull-btn {
+    background: linear-gradient(135deg, #4a3a1a, #2a2a0a);
+    border: 2px solid #ffd700;
+    color: #ffd700;
+}
+
+.pool-executive .pull-btn:hover {
+    background: linear-gradient(135deg, #5a4a2a, #3a3a1a);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+.pull-btn span:first-child {
+    font-size: 14px;
+}
+
+.pull-cost {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+/* =========================================================
+   底部提示
+   ========================================================= */
+.gacha-footer {
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0.5);
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+    font-family: 'Courier New', monospace;
+    border-top: 1px solid #333;
+}
+
+/* =========================================================
+   抽卡动画 - 打印机
+   ========================================================= */
+.gacha-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 500;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.printer-container {
+    text-align: center;
+}
+
+.printer-body {
+    width: 200px;
+    height: 120px;
+    background: linear-gradient(135deg, #444, #222);
+    border: 4px solid #666;
+    border-radius: 10px;
+    margin: 0 auto 20px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.printer-body.shaking {
+    animation: shake 0.1s linear infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px) rotate(-1deg); }
+    75% { transform: translateX(3px) rotate(1deg); }
+}
+
+.printer-slot {
+    position: absolute;
+    top: -5px;
+    left: 30px;
+    right: 30px;
+    height: 15px;
+    background: #111;
+    border: 2px solid #555;
+    border-radius: 3px;
+}
+
+.printer-paper {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 0;
+    background: linear-gradient(180deg, #f5f5f5, #e8e8e8);
+    border: 2px solid #ccc;
+    transition: height 1s ease-out;
+    overflow: hidden;
+}
+
+.printer-paper.printing {
+    height: 80px;
+}
+
+.printer-paper::after {
+    content: '📄';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+}
+
+.printer-text {
+    font-size: 18px;
+    color: #00ff00;
+    font-family: 'Courier New', monospace;
+    animation: blink 0.5s linear infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* =========================================================
+   结果展示
+   ========================================================= */
+.gacha-result {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 500;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 单抽结果 */
+.result-single {
+    text-align: center;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result-single.rare-result {
+    animation: rareReveal 0.8s ease-out;
+}
+
+@keyframes rareReveal {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(-10deg);
+    }
+    50% {
+        transform: scale(1.1) rotate(5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+.result-stamp {
+    font-size: 28px;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    padding: 10px 25px;
+    border: 4px solid;
+    border-radius: 8px;
+    transform: rotate(-15deg);
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.n-stamp, .r-stamp {
+    color: #4a90d9;
+    border-color: #4a90d9;
+    background: rgba(74, 144, 217, 0.1);
+}
+
+.sr-stamp {
+    color: #aa00ff;
+    border-color: #aa00ff;
+    background: rgba(170, 0, 255, 0.1);
+}
+
+.ssr-stamp {
+    color: #ff4444;
+    border-color: #ff4444;
+    background: rgba(255, 68, 68, 0.1);
+    animation: urgentPulse 0.5s ease-in-out infinite;
+}
+
+@keyframes urgentPulse {
+    0%, 100% { transform: rotate(-15deg) scale(1); }
+    50% { transform: rotate(-15deg) scale(1.05); }
+}
+
+.result-card-large {
+    width: 220px;
+    padding: 25px;
+    border-radius: 15px;
+    margin: 0 auto 25px;
+    text-align: center;
+}
+
+.result-card-large.n-card {
+    background: linear-gradient(135deg, #555, #333);
+    border: 4px solid #888;
+}
+
+.result-card-large.r-card {
+    background: linear-gradient(135deg, #2a5a2a, #1a3a1a);
+    border: 4px solid #00aa00;
+}
+
+.result-card-large.sr-card {
+    background: linear-gradient(135deg, #4a2a6a, #2a1a4a);
+    border: 4px solid #aa00ff;
+    box-shadow: 0 0 30px rgba(170, 0, 255, 0.5);
+}
+
+.result-card-large.ssr-card {
+    background: linear-gradient(135deg, #5a4a1a, #3a2a0a);
+    border: 4px solid #ffd700;
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+    animation: ssrGlow 2s ease-in-out infinite;
+}
+
+@keyframes ssrGlow {
+    0%, 100% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.6); }
+    50% { box-shadow: 0 0 60px rgba(255, 215, 0, 0.9); }
+}
+
+.card-rarity {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-family: 'Courier New', monospace;
+}
+
+.n-card .card-rarity { color: #888; }
+.r-card .card-rarity { color: #00ff00; }
+.sr-card .card-rarity { color: #cc66ff; }
+.ssr-card .card-rarity { color: #ffd700; }
+
+.card-avatar {
+    font-size: 64px;
+    margin-bottom: 15px;
+}
+
+.card-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 5px;
+    font-family: 'Courier New', monospace;
+}
+
+.card-title {
+    font-size: 14px;
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+.card-stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 16px;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.card-skill {
+    font-size: 12px;
+    color: #ffaa00;
+    padding: 5px 10px;
+    background: rgba(255, 170, 0, 0.1);
+    border-radius: 4px;
+}
+
+.result-confirm {
+    background: linear-gradient(135deg, #00aa00, #006600);
+    border: 3px solid #00ff00;
+    color: #fff;
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    transition: all 0.2s;
+}
+
+.result-confirm:hover {
+    background: linear-gradient(135deg, #00cc00, #008800);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+    transform: scale(1.05);
+}
+
+/* 十连结果 */
+.result-multi {
+    text-align: center;
+    max-width: 500px;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.result-title {
+    font-size: 24px;
+    color: #00ff00;
+    margin-bottom: 25px;
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 15px #00ff00;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.result-card {
+    padding: 12px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    animation: cardReveal 0.5s ease-out backwards;
+}
+
+.result-card:nth-child(1) { animation-delay: 0.1s; }
+.result-card:nth-child(2) { animation-delay: 0.15s; }
+.result-card:nth-child(3) { animation-delay: 0.2s; }
+.result-card:nth-child(4) { animation-delay: 0.25s; }
+.result-card:nth-child(5) { animation-delay: 0.3s; }
+.result-card:nth-child(6) { animation-delay: 0.35s; }
+.result-card:nth-child(7) { animation-delay: 0.4s; }
+.result-card:nth-child(8) { animation-delay: 0.45s; }
+.result-card:nth-child(9) { animation-delay: 0.5s; }
+.result-card:nth-child(10) { animation-delay: 0.55s; }
+
+@keyframes cardReveal {
+    from {
+        opacity: 0;
+        transform: scale(0) rotateY(180deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotateY(0);
+    }
+}
+
+.result-card:hover {
+    transform: scale(1.1);
+    z-index: 10;
+}
+
+.result-card.n-card { background: linear-gradient(135deg, #555, #333); border: 2px solid #888; }
+.result-card.r-card { background: linear-gradient(135deg, #2a5a2a, #1a3a1a); border: 2px solid #00aa00; }
+.result-card.sr-card { background: linear-gradient(135deg, #4a2a6a, #2a1a4a); border: 2px solid #aa00ff; }
+.result-card.ssr-card { 
+    background: linear-gradient(135deg, #5a4a1a, #3a2a0a); 
+    border: 2px solid #ffd700;
+    animation: cardReveal 0.5s ease-out backwards, ssrGlow 2s ease-in-out infinite;
+}
+
+.mini-rarity {
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-family: 'Courier New', monospace;
+}
+
+.mini-avatar {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.mini-name {
+    font-size: 10px;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 卡牌详情弹窗 */
+.card-detail-popup {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 550;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.detail-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.detail-content {
+    position: relative;
+    background: linear-gradient(135deg, #1a1a2e, #0f0f1e);
+    border: 4px solid;
+    border-radius: 15px;
+    padding: 30px;
+    min-width: 280px;
+    text-align: center;
+    animation: popIn 0.3s ease-out;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.n-border { border-color: #888; }
+.r-border { border-color: #00aa00; }
+.sr-border { border-color: #aa00ff; }
+.ssr-border { border-color: #ffd700; box-shadow: 0 0 40px rgba(255, 215, 0, 0.5); }
+
+.detail-rarity {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-family: 'Courier New', monospace;
+}
+
+.detail-avatar {
+    font-size: 72px;
+    margin-bottom: 15px;
+}
+
+.detail-name {
+    font-size: 22px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 5px;
+    font-family: 'Courier New', monospace;
+}
+
+.detail-title {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.detail-stats {
+    background: rgba(0, 255, 0, 0.05);
+    border: 1px solid #00aa00;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.detail-stats .stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #00ff00;
+    padding: 5px 0;
+    font-family: 'Courier New', monospace;
+}
+
+.detail-skill {
+    background: rgba(255, 170, 0, 0.1);
+    border: 1px solid #ffaa00;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 20px;
+}
+
+.skill-label {
+    display: block;
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.skill-name {
+    font-size: 16px;
+    color: #ffaa00;
+    font-weight: bold;
+}
+
+.detail-close {
+    background: #333;
+    border: 2px solid #666;
+    color: #fff;
+    padding: 10px 30px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.detail-close:hover {
+    background: #444;
+}
+
+

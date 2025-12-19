@@ -1,0 +1,437 @@
+/**
+ * =========================================================
+ * 打工魂：阴间电梯 - 装备系统样式
+ * =========================================================
+ */
+
+/* =========================================================
+   装备面板
+   ========================================================= */
+.equip-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 400;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.equip-bg {
+    width: 95%;
+    max-width: 680px;
+    height: 85%;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+    border: 3px solid #00ff00;
+    border-radius: 12px;
+    box-shadow: 0 0 40px rgba(0, 255, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.equip-header {
+    background: linear-gradient(180deg, #0a2a0a, #051505);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #00aa00;
+}
+
+.equip-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #00ff00;
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 15px #00ff00;
+}
+
+.equip-close {
+    width: 40px;
+    height: 40px;
+    background: #330000;
+    border: 2px solid #ff4444;
+    border-radius: 50%;
+    color: #ff4444;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.equip-content {
+    flex: 1;
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+}
+
+/* 角色展示区 */
+.equip-character {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0, 50, 0, 0.3);
+    border: 2px solid #00aa00;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.char-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #00ff00;
+    margin-bottom: 10px;
+    font-family: 'Courier New', monospace;
+}
+
+.char-model {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.char-model canvas {
+    border: 2px dashed #00aa00;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.char-power {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.power-label {
+    font-size: 12px;
+    color: #888;
+}
+
+.power-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    font-family: 'Courier New', monospace;
+}
+
+/* 装备槽位区 */
+.equip-slots {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+}
+
+.slot-row {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.equip-slot {
+    width: 100px;
+    height: 100px;
+    background: rgba(50, 50, 50, 0.8);
+    border: 3px dashed #555;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.equip-slot:hover {
+    border-color: #00ff00;
+    background: rgba(0, 100, 0, 0.3);
+    transform: scale(1.05);
+}
+
+.equip-slot.equipped {
+    border-style: solid;
+}
+
+.equip-slot.rarity-n { border-color: #aaa; }
+.equip-slot.rarity-r { border-color: #55aaff; box-shadow: 0 0 15px rgba(85, 170, 255, 0.3); }
+.equip-slot.rarity-sr { border-color: #aa55ff; box-shadow: 0 0 15px rgba(170, 85, 255, 0.4); }
+.equip-slot.rarity-ssr { border-color: #ffaa00; box-shadow: 0 0 20px rgba(255, 170, 0, 0.5); }
+.equip-slot.rarity-ur { border-color: #ff4444; box-shadow: 0 0 25px rgba(255, 68, 68, 0.6); animation: ur-pulse 1.5s ease-in-out infinite; }
+
+@keyframes ur-pulse {
+    0%, 100% { box-shadow: 0 0 25px rgba(255, 68, 68, 0.6); }
+    50% { box-shadow: 0 0 40px rgba(255, 68, 68, 0.9); }
+}
+
+.slot-label {
+    font-size: 10px;
+    color: #888;
+    position: absolute;
+    top: 5px;
+}
+
+.slot-icon {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.slot-name {
+    font-size: 11px;
+    color: #aaa;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 90px;
+}
+
+/* 属性栏 */
+.equip-stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 20px;
+    background: rgba(0, 50, 0, 0.5);
+    border-top: 2px solid #00aa00;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Courier New', monospace;
+}
+
+.stat-item span:first-child {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 3px;
+}
+
+.stat-item span:last-child {
+    font-size: 18px;
+    font-weight: bold;
+    color: #00ff00;
+}
+
+/* =========================================================
+   装备选择弹窗
+   ========================================================= */
+.equip-select-popup {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 450;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.select-bg {
+    width: 90%;
+    max-width: 400px;
+    max-height: 70%;
+    background: linear-gradient(135deg, #1a1a2e, #0f0f1e);
+    border: 3px solid #00aa00;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.select-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: #0a1a0a;
+    border-bottom: 2px solid #00aa00;
+    color: #00ff00;
+    font-family: 'Courier New', monospace;
+}
+
+.select-close {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: 2px solid #ff4444;
+    border-radius: 50%;
+    color: #ff4444;
+    cursor: pointer;
+}
+
+.select-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.equip-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 8px;
+    background: rgba(50, 50, 50, 0.5);
+    border: 2px solid #444;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.equip-item:hover {
+    background: rgba(0, 100, 0, 0.3);
+    border-color: #00ff00;
+}
+
+.equip-item.rarity-n { border-left: 4px solid #aaa; }
+.equip-item.rarity-r { border-left: 4px solid #55aaff; }
+.equip-item.rarity-sr { border-left: 4px solid #aa55ff; }
+.equip-item.rarity-ssr { border-left: 4px solid #ffaa00; }
+.equip-item.rarity-ur { border-left: 4px solid #ff4444; }
+
+.item-icon {
+    font-size: 32px;
+    margin-right: 12px;
+}
+
+.item-info {
+    flex: 1;
+}
+
+.item-name {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 3px;
+    font-family: 'Courier New', monospace;
+}
+
+.item-stats {
+    font-size: 11px;
+    color: #888;
+}
+
+.item-action {
+    color: #00ff00;
+    font-size: 12px;
+    font-family: 'Courier New', monospace;
+}
+
+.no-equip {
+    text-align: center;
+    color: #666;
+    padding: 30px;
+    font-size: 14px;
+}
+
+.no-equip-hint {
+    text-align: center;
+    color: #00aa00;
+    font-size: 12px;
+}
+
+/* =========================================================
+   传说掉落提示
+   ========================================================= */
+.legendary-drop-notice {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 600;
+    animation: legendaryReveal 0.5s ease-out;
+    pointer-events: none;
+}
+
+@keyframes legendaryReveal {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.drop-icon {
+    font-size: 80px;
+    animation: iconPulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes iconPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+.drop-rarity {
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 0 0 20px currentColor;
+    margin: 15px 0;
+    font-family: 'Courier New', monospace;
+}
+
+.drop-name {
+    font-size: 22px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+}
+
+/* 屏幕震动 */
+.shake-effect {
+    animation: screenShake 0.5s ease-in-out;
+}
+
+@keyframes screenShake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+    20%, 40%, 60%, 80% { transform: translateX(10px); }
+}
+
+/* =========================================================
+   光柱效果（掉落物）
+   ========================================================= */
+.loot-beam {
+    position: absolute;
+    width: 20px;
+    pointer-events: none;
+}
+
+.loot-beam.rarity-r {
+    background: linear-gradient(to top, transparent, rgba(85, 170, 255, 0.6));
+}
+
+.loot-beam.rarity-sr {
+    background: linear-gradient(to top, transparent, rgba(170, 85, 255, 0.7));
+}
+
+.loot-beam.rarity-ssr {
+    background: linear-gradient(to top, transparent, rgba(255, 170, 0, 0.8));
+    animation: beamPulse 1s ease-in-out infinite;
+}
+
+.loot-beam.rarity-ur {
+    background: linear-gradient(to top, transparent, rgba(255, 68, 68, 0.9));
+    animation: beamPulse 0.5s ease-in-out infinite;
+}
+
+@keyframes beamPulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+

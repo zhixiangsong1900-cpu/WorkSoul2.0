@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>打工魂：阴间电梯 | Work Soul</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/tutorial.css">
+    <link rel="stylesheet" href="css/panels.css">
+    <link rel="stylesheet" href="css/gacha.css">
+    <link rel="stylesheet" href="css/equipment.css">
+</head>
+<body>
+    <!-- 游戏容器 -->
+    <div id="game-container">
+        <!-- 主画布 -->
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- ===================== 大厅UI ===================== -->
+        <div id="lobby-ui">
+            <!-- 顶部资源栏 -->
+            <div id="lobby-top-bar">
+                <div class="lobby-resource" id="res-energy">
+                    <span class="res-icon">☕</span>
+                    <span class="res-label">精力</span>
+                    <span class="res-value" id="lobby-energy">120/150</span>
+                </div>
+                <div class="lobby-resource" id="res-gold">
+                    <span class="res-icon">💰</span>
+                    <span class="res-label">加班费</span>
+                    <span class="res-value" id="lobby-gold">4274</span>
+                </div>
+                <div class="lobby-resource" id="res-premium">
+                    <span class="res-icon">📈</span>
+                    <span class="res-label">期权</span>
+                    <span class="res-value" id="lobby-premium">280</span>
+                </div>
+            </div>
+
+            <!-- 世界频道 -->
+            <div id="lobby-chat-container">
+                <div id="lobby-chat-header">[世界频道]</div>
+                <div id="lobby-chat"></div>
+            </div>
+
+            <!-- 底部导航栏 -->
+            <div id="lobby-dock">
+                <div class="dock-btn" id="btn-character">
+                    <div class="dock-icon">👔</div>
+                    <div class="dock-label">人事</div>
+                </div>
+                <div class="dock-btn" id="btn-shop">
+                    <div class="dock-icon">🍵</div>
+                    <div class="dock-label">后勤</div>
+                </div>
+                <div class="dock-btn dock-btn-main" id="btn-start-work">
+                    <div class="dock-icon-main">⚔️</div>
+                    <div class="dock-label-main">开始工作</div>
+                    <div class="dock-cost">-5☕</div>
+                </div>
+                <div class="dock-btn" id="btn-guild">
+                    <div class="dock-icon">🏢</div>
+                    <div class="dock-label">部门</div>
+                </div>
+                <div class="dock-btn" id="btn-market">
+                    <div class="dock-icon">💹</div>
+                    <div class="dock-label">黑市</div>
+                </div>
+            </div>
+
+            <!-- 关卡选择指示 -->
+            <div id="lobby-stage-info">
+                <div class="stage-title">📍 当前位置</div>
+                <div class="stage-name">阴间电梯 - B1层</div>
+                <div class="stage-progress">通关进度: 0/10</div>
+            </div>
+        </div>
+
+        <!-- ===================== 战斗UI ===================== -->
+        <div id="ui-layer-base" class="hidden">
+            <!-- 顶部 HUD -->
+            <div id="hud-top">
+                <div id="hud-floor">
+                    <span class="hud-label">FLOOR</span>
+                    <span id="floor-number">B1</span>
+                </div>
+                <div id="hud-timer">
+                    <span class="hud-label">TIME</span>
+                    <span id="time-remaining">30</span>
+                </div>
+                <div id="hud-gold">
+                    <span class="hud-icon">$</span>
+                    <span id="gold-count">0</span>
+                </div>
+                <div id="hud-squad">
+                    <span class="hud-label">SQUAD</span>
+                    <span id="squad-status">2/2</span>
+                </div>
+            </div>
+            
+            <!-- 血条 -->
+            <div id="hp-bar-container">
+                <div id="hp-bar-fill"></div>
+                <span id="hp-text">100/100</span>
+            </div>
+            
+            <!-- 当前武器显示 -->
+            <div id="current-weapon-hud">
+                <span id="current-weapon">✏️ 2B铅笔</span>
+            </div>
+            
+            <!-- 活跃BUFF显示 -->
+            <div id="active-buffs"></div>
+        </div>
+        
+        <div id="ui-layer-game">
+            <!-- 拾取进度条 -->
+            <div id="scavenge-indicator" class="hidden">
+                <div id="scavenge-text">&gt; DOWNLOADING...</div>
+                <div id="scavenge-bar">
+                    <div id="scavenge-fill"></div>
+                </div>
+            </div>
+            
+            <!-- 临时背包（战斗中显示，默认隐藏）-->
+            <div id="temp-inventory" class="hidden">
+                <div id="temp-inv-header">📦 临时背包</div>
+                <div id="temp-inv-items"></div>
+                <div id="temp-inv-hint">撤离后保存</div>
+            </div>
+            
+            <!-- 掉落物提示 -->
+            <div id="loot-popup" class="hidden">
+                <div id="loot-popup-icon"></div>
+                <div id="loot-popup-name"></div>
+            </div>
+            
+            <!-- 虚拟摇杆区域 -->
+            <div id="joystick-zone" class="hidden">
+                <div id="joystick-base">
+                    <div id="joystick-stick"></div>
+                </div>
+            </div>
+            
+            <!-- 战斗聊天 -->
+            <div id="world-chat-container">
+                <div id="world-chat-header">[世界频道]</div>
+                <div id="world-chat"></div>
+            </div>
+        </div>
+        
+        <div id="ui-layer-popup">
+            <!-- 阶段转换提示 -->
+            <div id="phase-announce" class="hidden">
+                <div id="phase-title"></div>
+                <div id="phase-subtitle"></div>
+            </div>
+            
+            <!-- 结算界面 -->
+            <div id="settlement-screen" class="hidden">
+                <div id="settlement-box">
+                    <h2>📊 绩效考核.exe</h2>
+                    <div id="settlement-stats">
+                        <div class="stat-row">
+                            <span>工单处理数</span>
+                            <span id="stat-kills">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>加班费($)</span>
+                            <span id="stat-gold">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>摸鱼时长</span>
+                            <span id="stat-time">0s</span>
+                        </div>
+                    </div>
+                    <div id="settlement-buttons">
+                        <button id="btn-next-floor" class="settle-btn">[ 继续加班 ]</button>
+                        <button id="btn-clock-out" class="settle-btn">[ 返回岗位 ]</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="ui-layer-top">
+            <!-- 游戏结束界面 -->
+            <div id="gameover-screen" class="hidden">
+                <div id="gameover-title">系统崩溃</div>
+                <div id="gameover-subtitle">ERROR: KPI_UNDERFLOW_EXCEPTION</div>
+                <div id="final-stats">
+                    <div>最终楼层: <span id="final-floor">B1</span></div>
+                    <div>累计加班费: $<span id="final-gold">0</span></div>
+                </div>
+                <button id="btn-restart">[ 返回岗位 ]</button>
+            </div>
+            
+            <!-- FPS 计数器 -->
+            <div id="fps-counter">FPS: 60</div>
+        </div>
+    </div>
+
+    <!-- 脚本加载顺序 -->
+    <script src="js/config.js"></script>
+    <script src="js/assets.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/renderer3d.js"></script>
+    <script src="js/loader.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/entities/projectile.js"></script>
+    <script src="js/entities/loot.js"></script>
+    <script src="js/entities/wall.js"></script>
+    <script src="js/entities/enemy.js"></script>
+    <script src="js/entities/teammate.js"></script>
+    <script src="js/entities/door.js"></script>
+    <script src="js/entities/extraction-point.js"></script>
+    <script src="js/entities/player.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/scenes/scene-manager.js"></script>
+    <script src="js/scenes/lobby.js"></script>
+    <script src="js/scenes/battle.js"></script>
+    <script src="js/ui/staff-system.js"></script>
+    <script src="js/ui/staff-panel.js"></script>
+    <script src="js/ui/market-panel.js"></script>
+    <script src="js/ui/mode-select.js"></script>
+    <script src="js/ui/gacha-system.js"></script>
+    <script src="js/ui/equip-panel.js"></script>
+    <script src="js/ui/character-panel.js"></script>
+    <script src="js/ui/profile-panel.js"></script>
+    <script src="js/ui/personnel-panel.js"></script>
+    <script src="js/ui/department-panel.js"></script>
+    <script src="js/systems/weapon-system.js"></script>
+    <script src="js/systems/grid-system.js"></script>
+    <script src="js/systems/level-generator.js"></script>
+    <script src="js/systems/fog-system.js"></script>
+    <script src="js/systems/loot-system.js"></script>
+    <script src="js/systems/equipment-system.js"></script>
+    <script src="js/entities/prop-entity.js"></script>
+    <script src="js/systems/combat-tutorial.js"></script>
+    <script src="js/tutorial/button-lock.js"></script>
+    <script src="js/tutorial/task-board.js"></script>
+    <script src="js/tutorial/guide-overlay.js"></script>
+    <script src="js/tutorial/hr-bot.js"></script>
+    <script src="js/tutorial/reward-popup.js"></script>
+    <script src="js/tutorial/tutorial-manager.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

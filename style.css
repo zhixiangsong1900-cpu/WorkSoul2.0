@@ -1,0 +1,868 @@
+/* =========================================================
+   打工魂：阴间电梯 - 样式表
+   Visual Upgrade: 职场MMO大厅 + 战斗场景
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000080;
+    font-family: 'Courier New', 'Consolas', monospace;
+}
+
+/* =========================================================
+   游戏容器 - Letterbox 适配
+   ========================================================= */
+#game-container {
+    position: absolute;
+    width: 720px;
+    height: 1280px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: #1a1a1a;
+    overflow: hidden;
+    border: 4px solid #c0c0c0;
+}
+
+#game-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* =========================================================
+   大厅UI
+   ========================================================= */
+#lobby-ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+}
+
+/* 顶部资源栏 */
+#lobby-top-bar {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    pointer-events: auto;
+}
+
+.lobby-resource {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #444;
+    border-radius: 20px;
+    padding: 8px 14px;
+    flex: 1;
+}
+
+.res-icon {
+    font-size: 20px;
+}
+
+.res-label {
+    font-size: 10px;
+    color: #888;
+}
+
+.res-value {
+    font-size: 14px;
+    font-weight: bold;
+    color: #fff;
+    margin-left: auto;
+}
+
+#res-energy .res-value { color: #88ff88; }
+#res-gold .res-value { color: #ffdd44; }
+#res-premium .res-value { color: #ff88ff; }
+
+/* 大厅聊天 */
+#lobby-chat-container {
+    position: absolute;
+    bottom: 220px;
+    left: 20px;
+    width: 320px;
+    pointer-events: none;
+}
+
+#lobby-chat-header {
+    font-size: 14px;
+    color: #00ff00;
+    margin-bottom: 6px;
+    text-shadow: 0 0 5px #00ff00;
+    font-weight: bold;
+}
+
+#lobby-chat {
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #00ff00;
+    border-radius: 8px;
+    padding: 12px;
+    max-height: 180px;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+#lobby-chat::-webkit-scrollbar { width: 4px; }
+#lobby-chat::-webkit-scrollbar-track { background: #000; }
+#lobby-chat::-webkit-scrollbar-thumb { background: #00ff00; border-radius: 2px; }
+
+/* 底部导航栏 */
+#lobby-dock {
+    position: absolute;
+    bottom: 30px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    pointer-events: auto;
+    z-index: 100;
+}
+
+.dock-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(40, 40, 60, 0.9);
+    border: 2px solid #555;
+    border-radius: 12px;
+    padding: 12px 8px;
+    width: 70px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.dock-btn:hover {
+    background: rgba(60, 60, 90, 0.95);
+    border-color: #888;
+    transform: translateY(-3px);
+}
+
+.dock-btn:active {
+    transform: translateY(0);
+}
+
+.dock-icon {
+    font-size: 28px;
+    margin-bottom: 4px;
+}
+
+.dock-label {
+    font-size: 11px;
+    color: #aaa;
+}
+
+/* 主按钮 - 开始工作 */
+.dock-btn-main {
+    width: 100px;
+    padding: 15px 12px;
+    background: linear-gradient(135deg, #ff6600, #cc3300);
+    border: 3px solid #ff8844;
+    border-radius: 16px;
+    box-shadow: 0 0 20px rgba(255, 100, 0, 0.5);
+    position: relative;
+}
+
+.dock-btn-main:hover {
+    background: linear-gradient(135deg, #ff8833, #dd4400);
+    border-color: #ffaa66;
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(255, 100, 0, 0.8);
+}
+
+.dock-icon-main {
+    font-size: 36px;
+    margin-bottom: 4px;
+}
+
+.dock-label-main {
+    font-size: 13px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.dock-cost {
+    font-size: 10px;
+    color: #ffcc88;
+    margin-top: 4px;
+}
+
+/* 关卡信息 */
+#lobby-stage-info {
+    position: absolute;
+    bottom: 130px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #666;
+    border-radius: 10px;
+    padding: 12px 16px;
+    text-align: right;
+    pointer-events: none;
+}
+
+.stage-title {
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 4px;
+}
+
+.stage-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #ff6644;
+    margin-bottom: 6px;
+}
+
+.stage-progress {
+    font-size: 12px;
+    color: #00ff00;
+}
+
+/* =========================================================
+   战斗UI层级
+   ========================================================= */
+#ui-layer-base,
+#ui-layer-game,
+#ui-layer-popup,
+#ui-layer-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#ui-layer-base { z-index: 10; }
+#ui-layer-game { z-index: 20; }
+#ui-layer-popup { z-index: 30; }
+#ui-layer-top { z-index: 40; }
+
+/* =========================================================
+   HUD 顶部
+   ========================================================= */
+#hud-top {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #00ff00;
+    font-size: 20px;
+    text-shadow: 2px 2px 0px #003300;
+}
+
+#hud-floor, #hud-timer, #hud-gold, #hud-squad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #000;
+    border: 2px inset #808080;
+    padding: 8px 12px;
+}
+
+.hud-label {
+    font-size: 12px;
+    color: #00aa00;
+    text-transform: uppercase;
+}
+
+#floor-number {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ff0000;
+}
+
+#time-remaining {
+    font-size: 32px;
+    font-weight: bold;
+    color: #00ff00;
+}
+
+#hud-gold {
+    flex-direction: row;
+    gap: 8px;
+}
+
+.hud-icon { font-size: 24px; }
+
+#gold-count {
+    font-size: 24px;
+    color: #ffff00;
+    font-weight: bold;
+}
+
+#squad-status {
+    font-size: 24px;
+    font-weight: bold;
+    color: #00ff00;
+}
+
+/* =========================================================
+   血条
+   ========================================================= */
+#hp-bar-container {
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 28px;
+    background: #000;
+    border: 3px inset #808080;
+    overflow: hidden;
+}
+
+#hp-bar-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(to bottom, #00ff00, #008800);
+    transition: width 0.2s ease;
+}
+
+#hp-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+    color: #fff;
+    text-shadow: 1px 1px 0px #000;
+}
+
+/* =========================================================
+   虚拟摇杆
+   ========================================================= */
+#joystick-zone {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 400px;
+    pointer-events: auto;
+    z-index: 1000; /* 确保摇杆在最上层，不被遮挡 */
+}
+
+#joystick-base {
+    position: absolute;
+    bottom: 100px;
+    left: 100px;
+    width: 180px;
+    height: 180px;
+    background: rgba(0,255,0,0.1);
+    border: 3px solid rgba(0,255,0,0.4);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#joystick-stick {
+    width: 80px;
+    height: 80px;
+    background: rgba(0,255,0,0.4);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(0,255,0,0.3);
+    transition: transform 0.05s ease-out;
+}
+
+/* =========================================================
+   拾取指示器
+   ========================================================= */
+#scavenge-indicator {
+    position: absolute;
+    bottom: 520px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+#scavenge-text {
+    color: #00ff00;
+    font-size: 18px;
+    margin-bottom: 8px;
+    text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+    animation: matrixPulse 0.5s infinite;
+    letter-spacing: 2px;
+}
+
+#scavenge-bar {
+    width: 200px;
+    height: 16px;
+    background: #000;
+    border: 2px solid #00ff00;
+    overflow: hidden;
+}
+
+#scavenge-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(to right, #00ff00, #00ff88);
+    box-shadow: 0 0 10px #00ff00;
+}
+
+@keyframes matrixPulse {
+    0%, 100% { opacity: 1; text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00; }
+    50% { opacity: 0.7; text-shadow: 0 0 5px #00ff00; }
+}
+
+/* =========================================================
+   临时背包UI
+   ========================================================= */
+#temp-inventory {
+    position: absolute;
+    top: 100px;
+    right: 10px;
+    width: 80px;
+    background: rgba(0, 0, 0, 0.85);
+    border: 2px solid #00ff00;
+    border-radius: 4px;
+    padding: 5px;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 100;
+}
+
+#temp-inv-header {
+    color: #00ff00;
+    text-align: center;
+    font-size: 11px;
+    border-bottom: 1px solid #00ff00;
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+}
+
+#temp-inv-items {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.temp-inv-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px;
+    background: rgba(0, 255, 0, 0.1);
+    border-radius: 2px;
+    font-size: 10px;
+}
+
+.temp-inv-item .item-icon {
+    font-size: 14px;
+}
+
+.temp-inv-item .item-name {
+    color: #aaa;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+}
+
+.temp-inv-item.rarity-N { border-left: 2px solid #aaa; }
+.temp-inv-item.rarity-R { border-left: 2px solid #55aaff; }
+.temp-inv-item.rarity-SR { border-left: 2px solid #aa55ff; }
+.temp-inv-item.rarity-SSR { border-left: 2px solid #ffaa00; }
+.temp-inv-item.rarity-UR { border-left: 2px solid #ff5555; }
+
+#temp-inv-hint {
+    color: #666;
+    font-size: 9px;
+    text-align: center;
+    margin-top: 5px;
+}
+
+#temp-inv-empty {
+    color: #555;
+    font-size: 10px;
+    text-align: center;
+    padding: 10px 0;
+}
+
+/* 掉落物提示弹窗 */
+#loot-popup {
+    position: absolute;
+    top: 150px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid #00ff00;
+    border-radius: 8px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: lootPopIn 0.3s ease-out;
+    pointer-events: none;
+    z-index: 200;
+}
+
+#loot-popup.hidden {
+    display: none;
+}
+
+#loot-popup-icon {
+    font-size: 32px;
+}
+
+#loot-popup-name {
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#loot-popup.rarity-N { border-color: #aaa; }
+#loot-popup.rarity-R { border-color: #55aaff; }
+#loot-popup.rarity-SR { border-color: #aa55ff; }
+#loot-popup.rarity-SSR { border-color: #ffaa00; box-shadow: 0 0 20px rgba(255, 170, 0, 0.5); }
+#loot-popup.rarity-UR { border-color: #ff5555; box-shadow: 0 0 30px rgba(255, 85, 85, 0.7); }
+
+@keyframes lootPopIn {
+    0% { transform: translateX(-50%) scale(0.5); opacity: 0; }
+    50% { transform: translateX(-50%) scale(1.1); }
+    100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+/* =========================================================
+   阶段公告
+   ========================================================= */
+#phase-announce {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff;
+    pointer-events: none;
+}
+
+#phase-title {
+    font-size: 48px;
+    font-weight: bold;
+    color: #00ff00;
+    text-shadow: 0 0 20px #00ff00, 0 0 40px #00ff00;
+    animation: phaseIn 0.5s ease-out;
+}
+
+#phase-subtitle {
+    font-size: 20px;
+    color: #00aa00;
+    margin-top: 10px;
+}
+
+@keyframes phaseIn {
+    from { transform: scale(2); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* =========================================================
+   结算界面
+   ========================================================= */
+#settlement-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,128,0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+}
+
+#settlement-box {
+    background: #c0c0c0;
+    border: 3px outset #fff;
+    padding: 0;
+    width: 600px;
+    text-align: center;
+}
+
+#settlement-box h2 {
+    background: linear-gradient(to right, #000080, #1084d0);
+    color: #fff;
+    font-size: 28px;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: bold;
+    margin: 0;
+}
+
+#settlement-stats {
+    padding: 25px 30px;
+    background: #c0c0c0;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 18px;
+    font-size: 26px;
+    color: #000;
+    background: #fff;
+    border: 2px inset #808080;
+    margin-bottom: 6px;
+    font-family: 'Courier New', monospace;
+}
+
+.stat-row span:last-child {
+    color: #000080;
+    font-weight: bold;
+    font-size: 28px;
+}
+
+#settlement-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    padding: 16px;
+    background: #c0c0c0;
+}
+
+.settle-btn {
+    padding: 14px 32px;
+    font-size: 22px;
+    border: 3px outset #fff;
+    cursor: pointer;
+    transition: all 0.1s;
+    pointer-events: auto;
+    font-family: 'Courier New', monospace;
+    background: #c0c0c0;
+    color: #000;
+}
+
+.settle-btn:hover { background: #d0d0d0; }
+.settle-btn:active { border: 3px inset #808080; }
+
+/* =========================================================
+   游戏结束界面
+   ========================================================= */
+#gameover-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000080;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+}
+
+#gameover-title {
+    font-size: 56px;
+    font-weight: bold;
+    color: #fff;
+    background: #a0a0a0;
+    padding: 8px 32px;
+    margin-bottom: 20px;
+}
+
+#gameover-subtitle {
+    font-size: 20px;
+    color: #ffff00;
+    margin-bottom: 40px;
+}
+
+#final-stats {
+    font-size: 20px;
+    color: #fff;
+    margin-bottom: 40px;
+    text-align: left;
+    line-height: 2;
+    background: #000;
+    border: 2px inset #808080;
+    padding: 16px 24px;
+}
+
+#final-stats span { color: #00ff00; font-weight: bold; }
+
+#btn-restart {
+    padding: 14px 40px;
+    font-size: 22px;
+    background: #c0c0c0;
+    color: #000;
+    border: 3px outset #fff;
+    cursor: pointer;
+    transition: all 0.1s;
+    font-family: 'Courier New', monospace;
+}
+
+#btn-restart:hover { background: #d0d0d0; }
+#btn-restart:active { border: 3px inset #808080; }
+
+/* =========================================================
+   世界聊天
+   ========================================================= */
+#world-chat-container {
+    position: absolute;
+    bottom: 420px;
+    left: 20px;
+    width: 320px;
+    pointer-events: none;
+}
+
+#world-chat-header {
+    font-size: 14px;
+    color: #00ff00;
+    margin-bottom: 6px;
+    text-shadow: 0 0 5px #00ff00;
+    font-weight: bold;
+}
+
+#world-chat {
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #00ff00;
+    padding: 10px;
+    max-height: 180px;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+#world-chat::-webkit-scrollbar { width: 4px; }
+#world-chat::-webkit-scrollbar-track { background: #000; }
+#world-chat::-webkit-scrollbar-thumb { background: #00ff00; }
+
+.chat-msg { margin-bottom: 4px; word-wrap: break-word; }
+.chat-system { color: #ffff00; }
+.chat-player { color: #00ffff; }
+.chat-self { color: #00ff00; }
+
+/* =========================================================
+   FPS 计数器
+   ========================================================= */
+#fps-counter {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 12px;
+    color: #00ff00;
+    background: #000;
+    padding: 4px 8px;
+    border: 1px solid #00ff00;
+}
+
+/* =========================================================
+   武器和BUFF显示
+   ========================================================= */
+#current-weapon-hud {
+    position: absolute;
+    bottom: 180px;
+    left: 15px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #00ff88;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #00ff88;
+    font-family: 'Courier New', monospace;
+    z-index: 10;
+}
+
+#current-weapon {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#active-buffs {
+    position: absolute;
+    bottom: 220px;
+    left: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 10;
+}
+
+.buff-item {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #ffa502;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    color: #ffa502;
+    font-family: 'Courier New', monospace;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.buff-item .buff-icon {
+    font-size: 16px;
+}
+
+.buff-item .buff-time {
+    font-size: 10px;
+    color: #888;
+}
+
+.buff-item.speed { border-color: #ffeaa7; color: #ffeaa7; }
+.buff-item.attack { border-color: #fd79a8; color: #fd79a8; }
+.buff-item.maxHp { border-color: #ff6b6b; color: #ff6b6b; }
+.buff-item.magnet { border-color: #fdcb6e; color: #fdcb6e; }
+
+/* =========================================================
+   通用类
+   ========================================================= */
+.hidden {
+    display: none !important;
+}
+
+/* =========================================================
+   CRT 扫描线效果
+   ========================================================= */
+#game-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0,0,0,0.08) 0px,
+        rgba(0,0,0,0.08) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+    z-index: 100;
+}
